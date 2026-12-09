@@ -1,79 +1,76 @@
 # config.nvim
 
-<div align=center>
-    <img src=logo.jpg width=40%>
-</div>
-
----
 ![Neovim](https://img.shields.io/badge/Neovim-0.10+-57A143?logo=neovim&logoColor=white)
 ![OS](https://img.shields.io/badge/OS-Linux%20%7C%20macOS-0078D4)
 ![Theme](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7)
 
-A fast, modern, and minimal Neovim configuration built for **Linux** and **macOS** with a curated set of essential plugins.
+My Neovim configuration for Linux and macOS.
 
-## Features
+## Plugins
 
-- ⚡ **Package Manager**: [lazy.nvim](https://github.com/folke/lazy.nvim) with modular structure (`lua/plugins/*.lua`).
-- 🎨 **Aesthetic**: [Catppuccin Mocha](https://github.com/catppuccin/nvim) with unified highlights across plugins and [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim).
-- 🚀 **Autocompletion**: [blink.cmp](https://github.com/saghen/blink.cmp) — lightning-fast, zero-hassle completion with snippet support via [friendly-snippets](https://github.com/rafamadriz/friendly-snippets).
-- 🧠 **LSP**: [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) + [mason.nvim](https://github.com/williamboman/mason.nvim) with automatic server installation.
-- 🌳 **Treesitter**: [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) for syntax highlighting and smart indenting.
-- 📂 **File Exploration**: [oil.nvim](https://github.com/stevearc/oil.nvim) to edit your filesystem like a normal Neovim buffer.
-- 🎯 **Fast Navigation**: [harpoon2](https://github.com/ThePrimeagen/harpoon) for quick-jumping between frequent files.
-- 🔍 **Fuzzy Finder**: [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) with native fzf acceleration.
-- ✍️ **Formatting**: [conform.nvim](https://github.com/stevearc/conform.nvim) with format-on-save and fallback to LSP.
-- 🐙 **Git**: [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) for inline diffs, hunk staging, and blame.
-- ⌨️ **Keybinding Discovery**: [which-key.nvim](https://github.com/folke/which-key.nvim).
+- [lazy.nvim](https://github.com/folke/lazy.nvim): package manager using a modular `lua/plugins/*.lua` layout.
+- [Catppuccin Mocha](https://github.com/catppuccin/nvim): color scheme with [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) statusline integration.
+- [blink.cmp](https://github.com/saghen/blink.cmp): autocompletion with snippets provided by [friendly-snippets](https://github.com/rafamadriz/friendly-snippets).
+- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) and [mason.nvim](https://github.com/williamboman/mason.nvim): LSP client configuration and automatic language server installation.
+- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter): syntax highlighting and indentation.
+- [oil.nvim](https://github.com/stevearc/oil.nvim): file manager that lets you edit directory structures like a normal buffer.
+- [harpoon](https://github.com/ThePrimeagen/harpoon) (harpoon2): quick buffer navigation for active files.
+- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim): fuzzy finder with optional fzf-native sorting.
+- [conform.nvim](https://github.com/stevearc/conform.nvim): formatting on save with LSP fallback.
+- [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim): git status signs, hunk staging, and blame.
+- [which-key.nvim](https://github.com/folke/which-key.nvim): popup showing available keybindings as you type.
 
-## Pre-configured Languages
+## Supported languages
 
-- **Rust** (`rust_analyzer`, `rustfmt`)
-- **Go** (`gopls`, `goimports`, `gofmt`)
-- **Python** (`pyright`, `ruff`)
-- **Lua** (`lua_ls`, `stylua`)
-- **Shell / Bash** (`bashls`, `shfmt`)
-- **YAML & JSON** (`yamlls`, `jsonls`, `prettierd` / `prettier`)
-- **Markdown** (`marksman`, `prettierd` / `prettier`)
+- Rust (`rust_analyzer`, `rustfmt`)
+- Go (`gopls`, `goimports`, `gofmt`)
+- Python (`pyright`, `ruff`)
+- Lua (`lua_ls`, `stylua`)
+- Shell (`bashls`, `shfmt`)
+- YAML and JSON (`yamlls`, `jsonls`, `prettierd` / `prettier`)
+- Markdown (`marksman`, `prettierd` / `prettier`)
 
-## Directory Structure
+## Directory structure
 
 ```
 .
 ├── init.lua
 └── lua
     ├── config
-    │   ├── autocmds.lua    # General autocommands (yank highlight, resize, restore cursor)
-    │   ├── keymaps.lua     # General and navigation keymaps
-    │   ├── lazy.lua        # Bootstrap lazy.nvim & setup
-    │   └── options.lua     # Neovim options (cross-platform Linux/macOS)
+    │   ├── autocmds.lua    # Yank highlight, window resizing, cursor position
+    │   ├── keymaps.lua     # Window movement and navigation
+    │   ├── lazy.lua        # Lazy bootstrap and setup
+    │   └── options.lua     # Neovim settings
     └── plugins
-        ├── colorscheme.lua # Catppuccin theme configuration
-        ├── completion.lua  # blink.cmp configuration
-        ├── formatting.lua  # conform.nvim configuration
-        ├── git.lua         # gitsigns.nvim configuration
-        ├── lsp.lua         # mason & nvim-lspconfig
-        ├── navigation.lua  # oil.nvim & harpoon2
-        ├── telescope.lua   # telescope.nvim fuzzy finder
-        ├── treesitter.lua  # nvim-treesitter syntax highlighting
-        └── ui.lua          # which-key & lualine
+        ├── colorscheme.lua # Catppuccin theme
+        ├── completion.lua  # Blink.cmp configuration
+        ├── formatting.lua  # Conform formatters
+        ├── git.lua         # Gitsigns configuration
+        ├── lsp.lua         # Mason and LSP setups
+        ├── navigation.lua  # Oil and Harpoon
+        ├── telescope.lua   # Telescope picker
+        ├── treesitter.lua  # Treesitter parsers
+        └── ui.lua          # Which-key and Lualine
 ```
 
-## Keymaps Overview
+## Keymaps
 
-Leader key is `Space`.
+The leader key is `Space`.
 
-### Navigation & Files
+### Navigation and files
+
 | Keymap | Description |
 |---|---|
-| `-` | Open parent directory with **Oil** |
+| `-` | Open parent directory with Oil |
 | `<leader>-` | Open parent directory in floating window |
-| `<leader>ha` | Add file to **Harpoon** |
+| `<leader>ha` | Add file to Harpoon |
 | `<leader>hh` | Open Harpoon menu |
-| `<leader>1` - `<leader>4` | Select Harpoon buffer 1–4 |
+| `<leader>1` - `<leader>4` | Select Harpoon buffer 1-4 |
 | `<C-S-P>` / `<C-S-N>` | Previous / Next Harpoon buffer |
 | `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Move to left / lower / upper / right split |
 
-### Search & Picker (Telescope)
+### Search (Telescope)
+
 | Keymap | Description |
 |---|---|
 | `<leader>ff` / `<leader><Space>` | Find files |
@@ -83,7 +80,8 @@ Leader key is `Space`.
 | `<leader>fo` | Recent files |
 | `<leader>fd` | Workspace diagnostics |
 
-### LSP & Code
+### LSP and code
+
 | Keymap | Description |
 |---|---|
 | `gd` | Go to definition |
@@ -93,59 +91,59 @@ Leader key is `Space`.
 | `<C-k>` | Signature documentation |
 | `<leader>cr` | Rename symbol |
 | `<leader>ca` | Code action |
-| `<leader>cf` | Format file / range (`:FormatToggle` to toggle format-on-save) |
+| `<leader>cf` | Format file or range (`:FormatToggle` toggles format on save) |
 | `[d` / `]d` | Previous / Next diagnostic |
 | `<leader>e` | Open diagnostic float |
 
-### Git (gitsigns)
+### Git
+
 | Keymap | Description |
 |---|---|
 | `]c` / `[c` | Next / Previous git hunk |
-| `<leader>hs` | Stage hunk (works in visual mode) |
-| `<leader>hr` | Reset hunk (works in visual mode) |
+| `<leader>hs` | Stage hunk (also works in visual mode) |
+| `<leader>hr` | Reset hunk (also works in visual mode) |
 | `<leader>hp` | Preview hunk |
 | `<leader>hb` | Blame line |
 | `<leader>tb` | Toggle inline blame |
 | `<leader>hd` | Diff this file |
 
-## Installation & Requirements
+## Requirements and installation
 
-1. **Neovim 0.10+**
-2. **Git**
-3. **C compiler and Make** (optional, for telescope-fzf-native)
-4. A **Nerd Font** (recommended: JetBrainsMono Nerd Font)
+Requirements:
+- Neovim 0.10+
+- Git
+- A C compiler and `make` (optional, for telescope-fzf-native)
+- A Nerd Font (e.g. JetBrains Mono)
 
-### Option 1: Quick Install via Taskfile (go-task)
+### Install with Taskfile
 
 If you have [go-task](https://taskfile.dev/) installed:
 
 ```bash
-# Clone the repository anywhere
 git clone https://github.com/aljoshare/config.nvim.git
 cd config.nvim
 
-# Install for Linux:
+# Linux
 task install:linux
 
-# Install for macOS:
+# macOS
 task install:macos
 ```
 
-The Taskfile will:
-- Check for required dependencies (and install missing ones via Homebrew on macOS)
-- Safely backup existing `~/.config/nvim` configurations
-- Symlink the repository to `~/.config/nvim`
-- Headlessly sync and install all plugins via `lazy.nvim`
+The task checks dependencies (installing missing ones with Homebrew on macOS), backs up any existing `~/.config/nvim`, links this repository into place, and syncs plugins headlessly.
 
-### Option 2: Manual Clone
+### Manual install
 
 Clone this repository into your Neovim config directory:
+
 ```bash
-# Linux / macOS
 git clone https://github.com/aljoshare/config.nvim.git ~/.config/nvim
 ```
-Start Neovim:
+
+Then open Neovim:
+
 ```bash
 nvim
 ```
-`lazy.nvim` will automatically bootstrap and install all plugins. Mason will install the configured language servers.
+
+lazy.nvim will download and configure all plugins on first launch, and Mason will install the language servers.
