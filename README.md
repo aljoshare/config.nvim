@@ -1,3 +1,5 @@
+<div align="center">
+
 # config.nvim
 
 ![Neovim](https://img.shields.io/badge/Neovim-0.10+-57A143?logo=neovim&logoColor=white)
@@ -5,6 +7,8 @@
 ![Theme](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7)
 
 My Neovim configuration for Linux and macOS.
+
+</div>
 
 ## Plugins
 
