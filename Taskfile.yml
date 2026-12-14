@@ -22,7 +22,11 @@ tasks:
           fi
           if ! command -v nvim >/dev/null 2>&1; then
             echo "Warning: neovim is not found in PATH." >&2
-            echo "Please install Neovim (v0.10+) via your Linux package manager (apt, dnf, pacman, etc.) or AppImage." >&2
+            echo "Please install Neovim (v0.12+) via your Linux package manager (apt, dnf, pacman, etc.) or AppImage." >&2
+          fi
+          if ! command -v tree-sitter >/dev/null 2>&1; then
+            echo "Warning: tree-sitter CLI (v0.26+) is not found in PATH." >&2
+            echo "It is required to compile treesitter parsers; install it via your package manager, Homebrew, or 'cargo install tree-sitter-cli'." >&2
           fi
           if ! command -v rg >/dev/null 2>&1; then
             echo "Notice: ripgrep (rg) is recommended for Telescope live grep."
@@ -41,7 +45,7 @@ tasks:
       - cmd: |
           if command -v brew >/dev/null 2>&1; then
             echo "Homebrew detected. Checking required packages..."
-            for pkg in neovim ripgrep make; do
+            for pkg in neovim ripgrep make tree-sitter; do
               if ! command -v "$pkg" >/dev/null 2>&1 && ! brew list "$pkg" >/dev/null 2>&1; then
                 echo "Installing $pkg via Homebrew..."
                 brew install "$pkg" || true
@@ -50,7 +54,7 @@ tasks:
           else
             if ! command -v nvim >/dev/null 2>&1; then
               echo "Warning: neovim is not installed and Homebrew was not found." >&2
-              echo "Please install Neovim (v0.10+): https://neovim.io/" >&2
+              echo "Please install Neovim (v0.12+): https://neovim.io/" >&2
             fi
           fi
       - task: link-config

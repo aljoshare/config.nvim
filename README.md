@@ -2,7 +2,7 @@
 
 # config.nvim
 
-![Neovim](https://img.shields.io/badge/Neovim-0.10+-57A143?logo=neovim&logoColor=white)
+![Neovim](https://img.shields.io/badge/Neovim-0.12+-57A143?logo=neovim&logoColor=white)
 ![OS](https://img.shields.io/badge/OS-Linux%20%7C%20macOS-0078D4)
 ![Theme](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7)
 
@@ -114,7 +114,8 @@ The leader key is `Space`.
 ## Requirements and installation
 
 Requirements:
-- Neovim 0.10+
+- Neovim 0.12+ (0.13 or newer recommended; nvim-treesitter `main` requires this)
+- `tree-sitter` CLI 0.26.1+ (not installed via npm), plus `curl` and `tar` (needed to download and compile parsers)
 - Git
 - A C compiler and `make` (optional, for telescope-fzf-native)
 - A Nerd Font (e.g. JetBrains Mono)
