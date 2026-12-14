@@ -19,7 +19,9 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
       options = {
-        theme = "catppuccin",
+        -- catppuccin ships lualine themes as catppuccin-<flavour>; there is no plain
+        -- "catppuccin" theme, so reference the mocha flavour used by colorscheme.lua
+        theme = "catppuccin-mocha",
         component_separators = "|",
         section_separators = "",
         globalstatus = true,

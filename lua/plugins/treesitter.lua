@@ -1,12 +1,12 @@
+-- nvim-treesitter main branch (rewrite) API:
+-- does not support lazy-loading, and highlighting/indent are enabled via autocmds.
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    lazy = false,
     build = ":TSUpdate",
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSUpdateSync", "TSUpdate", "TSInstall" },
-    main = "nvim-treesitter.configs",
-    opts = {
-      ensure_installed = {
+    config = function()
+      local parsers = {
         "bash",
         "c",
         "diff",
@@ -26,16 +26,20 @@ return {
         "vim",
         "vimdoc",
         "yaml",
-      },
-      auto_install = true,
-      highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-      },
-      indent = { enable = true },
-    },
-    config = function(_, opts)
-      require("nvim-treesitter.configs").setup(opts)
+      }
+
+      -- Install missing parsers (no-op for installed ones); wait for completion
+      require("nvim-treesitter").install(parsers):wait(300000)
+
+      -- Enable treesitter highlighting and indentation for every buffer
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "*",
+        callback = function(args)
+          -- start() errors for filetypes without a parser
+          pcall(vim.treesitter.start, args.buf)
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
     end,
   },
 }
