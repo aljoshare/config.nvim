@@ -26,7 +26,13 @@ tasks:
           fi
           if ! command -v tree-sitter >/dev/null 2>&1; then
             echo "Warning: tree-sitter CLI (v0.26+) is not found in PATH." >&2
-            echo "It is required to compile treesitter parsers; install it via your package manager, Homebrew, or 'cargo install tree-sitter-cli'." >&2
+            echo "It is required to compile treesitter parsers; run 'task install:tree-sitter-cli' to install it into ~/.local/bin." >&2
+          fi
+          if ! command -v go >/dev/null 2>&1; then
+            echo "Notice: Mason builds gopls via 'go install' (needs Go 1.26+). Install the Go toolchain to use the Go LSP."
+          fi
+          if ! command -v node >/dev/null 2>&1; then
+            echo "Notice: Mason installs pyright, bashls, yamlls and jsonls via npm (needs Node.js)."
           fi
           if ! command -v rg >/dev/null 2>&1; then
             echo "Notice: ripgrep (rg) is recommended for Telescope live grep."
@@ -45,7 +51,7 @@ tasks:
       - cmd: |
           if command -v brew >/dev/null 2>&1; then
             echo "Homebrew detected. Checking required packages..."
-            for pkg in neovim ripgrep make tree-sitter; do
+            for pkg in neovim ripgrep make tree-sitter go nodejs; do
               if ! command -v "$pkg" >/dev/null 2>&1 && ! brew list "$pkg" >/dev/null 2>&1; then
                 echo "Installing $pkg via Homebrew..."
                 brew install "$pkg" || true
@@ -59,6 +65,43 @@ tasks:
           fi
       - task: link-config
       - task: sync-plugins
+
+  install:tree-sitter-cli:
+    desc: Install the tree-sitter CLI (latest release) into ~/.local/bin
+    cmds:
+      - cmd: |
+          BIN_DIR="$HOME/.local/bin"
+          mkdir -p "$BIN_DIR"
+
+          case "$(uname -s)-$(uname -m)" in
+            Darwin-arm64)  ASSET=tree-sitter-macos-arm64.gz ;;
+            Darwin-x86_64) ASSET=tree-sitter-macos-x64.gz ;;
+            Linux-x86_64)  ASSET=tree-sitter-linux-x64.gz ;;
+            Linux-aarch64) ASSET=tree-sitter-linux-arm64.gz ;;
+            *)
+              echo "Unsupported platform: $(uname -s)-$(uname -m)." >&2
+              echo "Install the tree-sitter CLI manually: https://github.com/tree-sitter/tree-sitter/releases" >&2
+              exit 1
+              ;;
+          esac
+
+          echo "==> Downloading $ASSET..."
+          curl -fsSL -o "$BIN_DIR/tree-sitter.gz" \
+            "https://github.com/tree-sitter/tree-sitter/releases/latest/download/$ASSET" || exit 1
+          gzip -dc "$BIN_DIR/tree-sitter.gz" > "$BIN_DIR/tree-sitter"
+          rm -f "$BIN_DIR/tree-sitter.gz"
+          chmod +x "$BIN_DIR/tree-sitter"
+          "$BIN_DIR/tree-sitter" --version
+
+          case ":$PATH:" in
+            *":$BIN_DIR:"*)
+              echo "✓ tree-sitter installed to $BIN_DIR (already on PATH)"
+              ;;
+            *)
+              echo "✓ tree-sitter installed to $BIN_DIR"
+              echo "  Add it to your PATH, e.g.: echo \"export PATH=$BIN_DIR:\$PATH\" >> ~/.bashrc"
+              ;;
+          esac
 
   link-config:
     internal: true
